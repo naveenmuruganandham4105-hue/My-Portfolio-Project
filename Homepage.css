@@ -1,0 +1,882 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+html, body{
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    /*google font*/
+    font-family: "Cormorant Garamond", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    background-color: rgb(0, 0, 0);
+}
+
+.logo-image {
+    display: flex;
+    height: 80px;
+    margin-left: 5px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    position: fixed;
+    width: 100%;
+    opacity: 97%;
+    transition: 1s;
+    z-index: 3;
+    background-color: rgb(62, 62, 62);
+    box-shadow: rgba(255, 106, 0, 0.25) 0px 14px 28px, rgba(255, 124, 1, 0.22) 0px 10px 10px;
+
+}
+
+.navbar-all-links {
+    margin-right: 10px;
+    display: flex;
+    column-gap: 15px;
+    margin-top: 25px;
+}
+
+.navbar-all-links a {
+    text-decoration: none;
+    color: rgb(255, 148, 60);
+    font-weight: 900;
+}
+
+.navbar-all-links a:hover {
+
+    text-shadow: 1px 1px 8px rgb(255, 0, 0);
+    color: rgb(255, 21, 0);
+}
+
+.navbar-menu-toggel {
+    margin-right: 10px;
+    display: none;
+}
+
+/*side navbar*/
+
+.side-navbar {
+    background-color: rgb(62, 62, 62);
+    width: 56%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: -70%;
+    padding: 20px;
+    color: rgb(255, 148, 60);
+    transition: 1s;
+    opacity: 97%;
+    z-index: 4;
+    box-shadow: rgba(255, 106, 0, 0.25) 0px 14px 28px, rgba(255, 124, 1, 0.22) 0px 10px 10px;
+}
+
+.sidenavlink {
+    margin-bottom: 30px;
+}
+
+.side-navbar-all-links a {
+    text-decoration: none;
+    color: rgb(255, 148, 60);
+
+}
+
+.side-navbar-all-links a:hover {
+    text-shadow: 1px 1px 8px rgb(255, 0, 0);
+    ;
+    color: rgb(255, 21, 0);
+}
+
+.x-symbol:hover {
+    text-shadow: 1px 1px 8px rgb(255, 0, 0);
+    color: rgb(255, 21, 0);
+}
+
+.navbar-menu-toggel:hover {
+    text-shadow: 1px 1px 8px rgb(255, 0, 0);
+    color: rgb(255, 21, 0);
+}
+
+
+
+.homepage-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10%;
+
+
+
+}
+
+.downloadresume{
+    position: fixed;
+    padding-top: 85px;
+    padding-left: 92%;
+    opacity: 97%;
+}
+
+.resumebutton{
+    color: rgb(255, 148, 60);
+    background-color: rgb(62, 62, 62);
+    height: 40px;
+    width: 100px;
+    transition: 1s;
+}
+
+.resumebutton:hover{
+    background-color: rgb(81, 81, 81);
+    color: white;
+}
+
+.homepage-img {
+    height: 250px;
+    width: 210px;
+    border-radius: 150px;
+    border-width: 5px;
+    border-style: solid;
+    transition: 1.5s;
+    border-color: rgb(255, 148, 60);
+    box-shadow: rgba(255, 169, 21, 0.25) 0px 30px 60px -12px inset, rgba(253, 129, 14, 0.3) 0px 18px 36px -18px inset;
+
+}
+
+.homepage-img:hover {
+    border-color: rgb(255, 255, 255);
+    box-shadow: rgb(255, 255, 255) 0px 30px 60px -12px inset, rgba(255, 255, 255, 0.3) 0px 18px 36px -18px inset;
+
+
+
+}
+
+.homepage {
+    background-image: url(images/backgroundimage.jpg);
+    background-size: cover;
+    height: 100vh;
+    background-repeat: no-repeat;
+}
+
+
+.intro-names {
+    justify-content: center;
+    display: flex;
+    column-gap: 7px;
+
+
+
+}
+
+.intro-name1 {
+    color: rgb(255, 148, 60);
+    font-weight: 900;
+}
+
+.intro-name2 {
+    color: white;
+    font-weight: 900;
+}
+
+.intro-para {
+    padding: 6px;
+    color: white;
+    font-weight: 900;
+    text-align: center;
+}
+
+.all-logo-imgs {
+    text-align: center;
+    padding-top: 25px;
+}
+
+.softwarelogoimg {
+    margin-left: 7px;
+    margin-right: 7px;
+}
+
+/*abount section*/
+
+.about {
+    background-image: url(images/aboutpagebackgroundimage.jpg);
+    background-size: cover;
+    height: 357vh;
+    background-repeat: no-repeat;
+}
+
+.aboutme {
+    color: rgb(255, 156, 70);
+    padding-top: 7%;
+    font-weight: 700px;
+    text-align: center;
+}
+
+.aboutmepara {
+    padding-right: 5px;
+    padding-left: 5px;
+    padding-top: 10px;
+    padding-bottom: 50px;
+    font-weight: 700px;
+    text-align: center;
+    color: white;
+}
+
+.education {
+    color: rgb(255, 156, 70);
+    font-weight: 700px;
+    text-align: center;
+}
+
+.schooltext {
+    color: white;
+    padding-left: 70px;
+    font-weight: 800px;
+
+}
+
+.school {
+    display: flex;
+    justify-content: space-between;
+}
+
+.schoolimage {
+    height: 200px;
+    width: 200px;
+    margin-left: 10px;
+    margin-right: 15px;
+    border-radius: 150px;
+    border-width: 5px;
+    border-style: solid;
+    transition: 1.5s;
+    border-color: rgb(0, 86, 20);
+}
+
+.schoolimage:hover {
+    border-color: rgb(0, 255, 4);
+}
+
+.schoolpara {
+    color: rgb(141, 255, 185);
+    padding-top: 50px;
+    padding-right: 70px;
+    font-size: 30px;
+}
+
+.college {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.collegeimage {
+    height: 200px;
+    width: 200px;
+    margin-left: 10px;
+    margin-right: 15px;
+    border-radius: 150px;
+    border-width: 5px;
+    border-style: solid;
+    transition: 1.5s;
+    border-color: rgb(255, 251, 238);
+}
+
+.collegeimage:hover {
+    border-color: rgb(255, 253, 131);
+}
+
+.collegepara {
+    color: rgb(247, 251, 176);
+    padding-top: 60px;
+    padding-right: 290px;
+    font-size: 30px;
+}
+
+.collegetext {
+    color: white;
+    padding-left: 70px;
+    font-weight: 800px;
+
+}
+
+.hobbiesintro {
+    color: rgb(255, 156, 70);
+    font-weight: 700px;
+    text-align: center;
+}
+
+.edittingtext {
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 35px;
+}
+
+.edittingimages {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.editimg1,
+.editimg2,
+.editimg3 {
+    height: 300px;
+    width: 300px;
+    padding: 20px;
+    margin-right: -12px;
+    border-style: hidden;
+    border-radius: 100px;
+    transition: 0.5s;
+    box-shadow: rgb(4, 4, 4) 0px 5px 15px;
+}
+
+.editimg1:hover {
+    height: 280px;
+    width: 280px;
+}
+
+.editimg2:hover {
+    height: 280px;
+    width: 280px;
+}
+
+.editimg3:hover {
+    height: 280px;
+    width: 280px;
+}
+
+
+.editpagelink {
+    text-decoration: none;
+    color: blue;
+    text-shadow: 1px 1px 8px rgb(255, 0, 0);
+    font-size: 25px;
+    
+}
+
+.editpagelink:hover {
+    color: rgb(255, 21, 0);
+}
+
+.MySkills {
+    color: rgb(255, 156, 70);
+    margin: 10px;
+    font-weight: 700px;
+    text-align: center;
+}
+
+.techskill{
+    display: inline-flex;
+}
+
+.skillheading {
+    color: rgb(255, 255, 255);
+    margin: 10px;
+    font-weight: 700px;
+}
+
+.skills-logo-img{
+    height: 50px;
+    width: 50px;
+    margin-left: 5px;
+}
+
+.tech-skills-name{
+    display: flex;
+    width: fit-content;
+    margin-left: 80px;
+    border-radius: 30px;
+    border-color: red;
+    border-width: 5px;
+    border-style: solid;
+    margin-bottom: 10px;
+    padding: 10px;
+    color: white;
+    transition: 0.5s;
+    background-color: rgb(255, 148, 60);
+    box-shadow: rgba(255, 106, 0, 0.25) 0px 14px 28px, rgba(255, 124, 1, 0.22) 0px 10px 10px;
+}
+
+.tech-skills-name:hover{
+    margin-left: 70px;
+    box-shadow: rgba(255, 0, 0, 0.25) 0px 14px 28px, rgba(255, 1, 1, 0.22) 0px 10px 10px;
+    background-color: rgba(255, 0, 0, 0.37);
+}
+
+.skills{
+   background-image: url(images/skillsbgimage.jpg);
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+.project-page{
+   background-image: url(images/projectpagebackgroundimage.png);
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+.Myproject {
+    color: rgb(255, 156, 70);
+    margin: 10px;
+    font-weight: 700px;
+    text-align: center;
+}
+
+.project-names{
+    display: flex;
+    font-size: 25px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-top: 7px;
+    gap: 6px;
+}
+.project-name1 {
+    color: rgb(255, 148, 60);
+}
+.project-name2 {
+    color: rgb(255, 255, 255);
+}
+
+.project-images{
+    text-align: center;
+}
+.pro-img{
+    height: 400x;
+    width: 400px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    margin-right: 30px;
+    margin-left: 30px;
+}
+
+.about-project-heading{
+    color: rgb(255, 148, 60);
+    margin-left: 15px;
+}
+.about-project{
+    color: white;
+    font-size: xx-large;
+    text-align: center;
+    margin: 10px;
+}
+
+.project-link{
+    color: rgb(255, 148, 60);
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+.project-link:hover{
+    color: blueviolet;
+}
+
+.certificate-page{
+   background-image: url(images/certificatepagebackgroundimage.png);
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+.certificates {
+    color: rgb(255, 156, 70);
+    margin: 10px;
+    font-size: 50px;
+    font-weight: 900px;
+    text-align: center;
+}
+
+.certificate-heading{
+    color: rgb(249, 249, 249);
+    margin: 10px;
+    font-weight: 900px;
+    text-align: center;
+}
+
+.certificate-image{
+     height: 450x;
+    width: 450px;
+    margin: 20px;
+    border-radius: 20px;
+    border-style: solid;
+    border-color: rgb(255, 148, 60);
+    border-width: 10px;
+    box-shadow: rgb(255, 255, 255) 0px 5px 15px;
+    transition: 0.5s;
+}
+
+.certificate-image:hover{
+    box-shadow: rgb(255, 162, 0) 0px 5px 15px;
+}
+
+.about-certificate{
+    color: rgb(249, 249, 249);
+    margin: 10px;
+    font-weight: 500px;
+    text-align: center;
+}
+
+.certificate-heading{
+    color: rgb(255, 156, 70);
+}
+
+/* ===========================
+   Contact Section
+=========================== */
+
+.contact-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    background: #080808;
+    color: #fff;
+    flex-wrap: wrap;
+    background-image: url(images/contactpagebackgroundimage.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Left Side */
+
+.contact-info {
+    flex: 1;
+    min-width: 320px;
+}
+
+.contact-info h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #bdbdbd;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item h4 {
+    color: #ffa509;
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.info-item p {
+    margin: 0;
+    color: #e5e5e5;
+    word-break: break-word;
+}
+
+/* Right Side */
+
+.contact-form {
+    flex: 1;
+    min-width: 350px;
+    background: #e99521;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.contact-form h2 {
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #4d483f;
+    color: white;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #fcb932;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #7ef838;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 170px;
+}
+
+.contact-form button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #ffa200;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: rgb(9, 9, 9) 0px 5px 15px;
+}
+
+.contact-form button:hover {
+    background: #f86c09;
+    transform: translateY(-3px);
+}
+
+.popup{
+    position: fixed;
+    top: 30px;
+    right: -350px;
+    background: #22c55e;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: .5s;
+    z-index: 9999;
+}
+
+.popup.show{
+    right: 30px;
+}
+
+
+/*media query*/
+@media screen and (max-width:600px) {
+    .navbar-menu-toggel {
+        margin-right: 10px;
+        display: block;
+        color: rgb(255, 109, 30);
+    }
+
+    .navbar-all-links {
+        display: none;
+    }
+
+    .side-navbar{
+        width: 68%;
+    }
+
+    
+
+    .homepage-images {
+        padding-top: 25%;
+        
+    }
+
+    .school{
+        display: block;
+        justify-content: center;
+        text-align: center;
+        align-items: center;
+    }
+
+    .schoolpara {
+        margin-top: -40px;  
+        font-size: 20px;
+        margin-left: 60px;
+        padding-bottom: 20px;
+    }
+
+    .about{
+        height: 405vh;
+    }
+
+    .college{
+        display: block;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .collegepara {
+        margin-top: -40px;
+        margin-right: -250px;
+        font-size: 20px;
+        margin-left: 30px;
+    }
+
+    .editimg1,
+    .editimg2,
+    .editimg3 {
+        height: 130px;
+        width: 130px;
+        border-style: hidden;
+        border-radius: 50px;
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+
+    .editimg1:hover {
+        height: 160px;
+        width: 160px;
+    }
+
+    .editimg2:hover {
+        height: 160px;
+        width: 160px;
+    }
+
+    .editimg3:hover {
+        height: 160px;
+        width: 160px;
+    }
+
+    .edittingtext {
+        font-size: 27px;
+    }
+
+    .downloadresume{
+    position: fixed;
+    padding-top: 85px;
+    padding-left: 73%;
+    opacity: 80%;
+}
+
+.resumebutton{
+    color: rgb(255, 148, 60);
+    background-color: rgb(62, 62, 62);
+    height: 40px;
+    width: 100px;
+}
+
+.techskill{
+    display: block;
+}
+
+.tech-skills-name{
+    display: flex;
+    width: fit-content;
+    margin-left: 80px;
+    border-radius: 30px;
+    border-color: red;
+    border-width: 5px;
+    border-style: solid;
+    margin-bottom: 10px;
+    padding: 10px;
+    color: white;
+    transition: 0.5s;
+    background-color: rgb(255, 148, 60);
+    box-shadow: rgba(255, 106, 0, 0.25) 0px 14px 28px, rgba(255, 124, 1, 0.22) 0px 10px 10px;
+}
+
+.skills-logo-img{
+    height: 30px;
+    width: 30px;
+    margin-left: 5px;
+}
+
+.skills{
+   background-image: url(images/skillsbgimageformobilesize.jpg);
+   background-size: cover;
+   background-repeat: no-repeat;
+}
+
+.project-names{
+    display: flex;
+    font-size: 15px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-top: 7px;
+}
+
+.pro-img{
+    height: 150x;
+    width: 150px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-right: 5px;
+    margin-left: 5px;
+
+}
+
+.about-project{
+    color: white;
+    font-size: large;
+    text-align: center;
+    margin: 10px;
+}
+
+.project-link{
+    color: rgb(255, 148, 60);
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.certificates {
+    font-size: 30px;
+}
+
+.certificate-heading{
+   font-size: 25px;
+}
+
+.certificate-image{
+     height: 350x;
+    width: 325px;
+   
+}
+
+.about-certificate{
+    font-size: 20px;
+}
+
+.contact-page {
+        flex-direction: column;
+        padding: 60px 8%;
+        
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+        
+    }
+
+    .contact-form{
+        margin-right: 80px;
+        margin-left: -23px;
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+        font-size: 32px;
+        
+    }
+
+}
