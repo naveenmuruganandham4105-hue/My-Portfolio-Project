@@ -20,6 +20,7 @@ import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import SportsEsportsRoundedIcon from '@mui/icons-material/SportsEsportsRounded';
+import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
 import { COLORS, fadeSlideUp } from '../theme/theme';
 import { PROJECT_ITEMS } from '../data/portfolioData';
 
@@ -367,6 +368,74 @@ function ProjectCard({ project, index, onOpenLightbox }) {
                     </Box>{' '}
                     {item.role}
                   </Typography>
+                ))}
+              </Stack>
+            </Box>
+          )}
+
+          {/* Design System & Visual Identity (when present) */}
+          {project.designSystem && (
+            <Box
+              sx={{
+                mb: 2,
+                p: 1.75,
+                borderRadius: '14px',
+                backgroundColor: COLORS.cream,
+                borderLeft: `3.5px solid ${COLORS.coral}`,
+              }}
+            >
+              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                <PaletteRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontFamily: '"JetBrains Mono", monospace',
+                    fontWeight: 800,
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.08em',
+                    color: COLORS.navy,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Design System & Visual Identity
+                </Typography>
+              </Stack>
+              <Stack spacing={0.8}>
+                {project.designSystem.map((item) => (
+                  <Stack
+                    key={item.label}
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: 'flex-start' }}
+                  >
+                    {item.swatch && (
+                      <Box
+                        sx={{
+                          width: 12,
+                          height: 12,
+                          mt: 0.45,
+                          flexShrink: 0,
+                          borderRadius: '3px',
+                          backgroundColor: item.swatch,
+                          border: '1px solid rgba(20, 33, 61, 0.3)',
+                        }}
+                      />
+                    )}
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        display: 'block',
+                        fontSize: '0.82rem',
+                        lineHeight: 1.5,
+                        color: 'rgba(20, 33, 61, 0.84)',
+                      }}
+                    >
+                      <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                        {item.label}:
+                      </Box>{' '}
+                      {item.detail}
+                    </Typography>
+                  </Stack>
                 ))}
               </Stack>
             </Box>

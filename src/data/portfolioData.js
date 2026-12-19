@@ -37,6 +37,10 @@ import doctorCoverImg from '../images/DoctorSyndrom-gaming-project-images1.jpg';
 import doctorLayoutImg from '../images/DoctorSyndrom-gaming-project-images2.jpg';
 import doctorBlenderImg from '../images/DoctorSyndrom-gaming-project-images3.jpg';
 
+import portfolioImg1 from '../images/portfolioimg1.jpg';
+import portfolioImg2 from '../images/portfolioimg2.png';
+import portfolioImg3 from '../images/portfolioimg3.png';
+
 import nsicWebCertImg from '../images/web development course completion certificate.jpg';
 import dataScienceCertImg from '../images/DataScience course completion certificate.jpg';
 import pythonNmCertImg from '../images/Fundation Of Coding With Python NM Certificate.png';
@@ -394,6 +398,44 @@ export const PROJECT_ITEMS = [
       { label: 'Web Application', src: cyberWebImg },
       { label: 'Frontend Code', src: cyberFrontendImg },
       { label: 'Backend Logic', src: cyberBackendImg },
+    ],
+  },
+  {
+    id: 'my-portfolio-website',
+    title: 'My Portfolio',
+    subtitle: 'Naveen M · Personal Portfolio',
+    category: 'FRONTEND ARCHITECTURE',
+    description:
+      'A modern, responsive personal portfolio web application built with React, Vite, and Material UI (MUI) to showcase my profile, academic background, creative motion work, technical & creative skills, full-stack/analytics projects, verified certifications, and contact channels.',
+    designSystem: [
+      {
+        label: '60% Navy Blue (#14213D / #0D172B)',
+        detail: 'Dominant canvas, navigation bar, editorial cards, and footer.',
+        swatch: '#14213D',
+      },
+      {
+        label: '30% Cream (#F4EDED)',
+        detail: 'Studio portrait framing, alternating section backgrounds, skill cards, and toolkit container.',
+        swatch: '#F4EDED',
+      },
+      {
+        label: '10% Coral (#FF6B5B)',
+        detail: 'Primary CTAs, active navigation indicators, accent borders, status pulse, and hover highlights.',
+        swatch: '#FF6B5B',
+      },
+      {
+        label: 'Typography',
+        detail: 'Space Grotesk (display headings), Plus Jakarta Sans (body copy), and JetBrains Mono (eyebrows, badges, and metadata).',
+      },
+    ],
+    tech: ['React', 'Vite', 'Material UI', 'Netlify Forms'],
+    liveUrl: 'https://naveenportfolio2026.netlify.app/',
+    githubUrl:
+      'https://github.com/naveenmuruganandham4105-hue/My-Portfolio-Project',
+    images: [
+      { label: 'Desktop & Mobile UI', src: portfolioImg1 },
+      { label: 'Skills Bento Showcase', src: portfolioImg2 },
+      { label: 'React & MUI Codebase', src: portfolioImg3 },
     ],
   },
   {

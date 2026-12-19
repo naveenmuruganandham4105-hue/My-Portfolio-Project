@@ -61,7 +61,8 @@ The interface follows a **60–30–10 architectural color hierarchy** across al
   2. **VISORA – Face Recognition System** (Python, OpenCV, React, Haar Cascade, LBPH)
   3. **Doctor Syndrome – Team-Based Horror Survival Game** (Unreal Engine, Blender, C++, C#, C)
   4. **Password Strength Checker – Web App** (Python, Flask, HTML, CSS — includes Live Demo on Render)
-  5. **Web App User Behavior – Data Analysis** (Excel, MySQL, Power BI)
+  5. **My Portfolio – Naveen M** (React, Vite, Material UI, Netlify Forms — 60-30-10 Navy/Cream/Coral design system)
+  6. **Web App User Behavior – Data Analysis** (Excel, MySQL, Power BI)
 
 ### 6. Certificates (`#certificates` — `CertificatesSection.jsx`)
 - Balanced 2 + 3 Bento grid showcasing 5 verified certificates with smooth **Read More / Show Less** `Collapse` transitions and a fullscreen lightbox viewer:
