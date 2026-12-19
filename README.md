@@ -63,6 +63,7 @@ The interface follows a **60–30–10 architectural color hierarchy** across al
   4. **Password Strength Checker – Web App** (Python, Flask, HTML, CSS — includes Live Demo on Render)
   5. **My Portfolio – Naveen M** (React, Vite, Material UI, Netlify Forms — 60-30-10 Navy/Cream/Coral design system)
   6. **Web App User Behavior – Data Analysis** (Excel, MySQL, Power BI)
+  7. **Foodie Website – React + Material UI** (Chennai budget food discovery app with 35+ dishes, filters & Saved Picks)
 
 ### 6. Certificates (`#certificates` — `CertificatesSection.jsx`)
 - Balanced 2 + 3 Bento grid showcasing 5 verified certificates with smooth **Read More / Show Less** `Collapse` transitions and a fullscreen lightbox viewer:

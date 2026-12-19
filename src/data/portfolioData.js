@@ -41,6 +41,10 @@ import portfolioImg1 from '../images/portfolioimg1.jpg';
 import portfolioImg2 from '../images/portfolioimg2.png';
 import portfolioImg3 from '../images/portfolioimg3.png';
 
+import foodieImg1 from '../images/foodieimg1.png';
+import foodieImg2 from '../images/foodieimg2.png';
+import foodieImg3 from '../images/foodieimg3.png';
+
 import nsicWebCertImg from '../images/web development course completion certificate.jpg';
 import dataScienceCertImg from '../images/DataScience course completion certificate.jpg';
 import pythonNmCertImg from '../images/Fundation Of Coding With Python NM Certificate.png';
@@ -452,6 +456,48 @@ export const PROJECT_ITEMS = [
       { label: 'Power BI Dashboard', src: dataDashboardImg },
       { label: 'MySQL Queries', src: dataSqlImg },
       { label: 'Raw Dataset', src: dataRawImg },
+    ],
+  },
+  {
+    id: 'foodie-website',
+    title: 'Foodie Website',
+    subtitle: 'React + Material UI',
+    category: 'FOOD DISCOVERY APP',
+    description:
+      'Frontend-only affordable food discovery web app for Chennai, redesigned with React, Vite, and Material UI (MUI v7) matching the custom Foodie logo theme.',
+    features: [
+      {
+        label: 'Custom Brand Theme',
+        detail:
+          'Berry pink, electric cyan, golden mango & midnight indigo palette matched to foodie-logo.png, with crisp vector favicon (favicon.svg).',
+      },
+      {
+        label: 'Staggered Hero Gallery',
+        detail:
+          'Visual showcase of curated Chennai food picks with quick CTA for deals under ₹100.',
+      },
+      {
+        label: 'Interactive Foods Menu',
+        detail:
+          "7 categories (Biryani, Burger, Pizza, Vegetarian Foods, French Fries, Juice & Shakes, All Tiffin Foods) and 35+ curated dishes with live search, platform filters (Swiggy, Zomato, McDonald's), budget filters, and a Veg-Only toggle.",
+      },
+      {
+        label: 'Saved Picks Drawer',
+        detail: 'Bookmark favorite dishes locally using localStorage.',
+      },
+      {
+        label: 'Dish Detail Modal & Contact Form',
+        detail:
+          'Clean detail dialogs and a frontend-only suggestion form with confirmation feedback.',
+      },
+    ],
+    tech: ['React', 'Vite', 'Material UI v7', 'localStorage'],
+    liveUrl: 'https://foodiewebsiteofficial.netlify.app/',
+    githubUrl: 'https://github.com/naveenmuruganandham4105-hue/foodiewebsite',
+    images: [
+      { label: 'Interactive Foods Menu', src: foodieImg1 },
+      { label: 'Staggered Hero Gallery', src: foodieImg2 },
+      { label: 'GitHub Repository', src: foodieImg3 },
     ],
   },
 ];

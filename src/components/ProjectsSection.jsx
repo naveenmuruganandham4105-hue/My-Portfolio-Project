@@ -21,8 +21,12 @@ import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import SportsEsportsRoundedIcon from '@mui/icons-material/SportsEsportsRounded';
 import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
-import { COLORS, fadeSlideUp } from '../theme/theme';
+import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
+import RocketLaunchRoundedIcon from '@mui/icons-material/RocketLaunchRounded';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { COLORS, coralPulse, fadeSlideUp } from '../theme/theme';
 import { PROJECT_ITEMS } from '../data/portfolioData';
+import { scrollToSection } from '../utils/scroll';
 
 function ProjectCard({ project, index, onOpenLightbox }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -441,6 +445,55 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             </Box>
           )}
 
+          {/* Key Features (when present) */}
+          {project.features && (
+            <Box
+              sx={{
+                mb: 2,
+                p: 1.75,
+                borderRadius: '14px',
+                backgroundColor: COLORS.cream,
+                borderLeft: `3.5px solid ${COLORS.coral}`,
+              }}
+            >
+              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontFamily: '"JetBrains Mono", monospace',
+                    fontWeight: 800,
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.08em',
+                    color: COLORS.navy,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Key Features
+                </Typography>
+              </Stack>
+              <Stack spacing={0.75}>
+                {project.features.map((item) => (
+                  <Typography
+                    key={item.label}
+                    variant="caption"
+                    sx={{
+                      display: 'block',
+                      fontSize: '0.82rem',
+                      lineHeight: 1.5,
+                      color: 'rgba(20, 33, 61, 0.84)',
+                    }}
+                  >
+                    <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                      {item.label}:
+                    </Box>{' '}
+                    {item.detail}
+                  </Typography>
+                ))}
+              </Stack>
+            </Box>
+          )}
+
           {/* Tech Stack Chips */}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.85 }}>
             {project.tech.map((item) => (
@@ -674,6 +727,135 @@ export default function ProjectsSection() {
               />
             </Grid>
           ))}
+
+          {/* Upcoming Project Card */}
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Paper
+              elevation={0}
+              sx={{
+                height: '100%',
+                minHeight: { xs: 340, md: 480 },
+                p: { xs: 3, sm: 4 },
+                borderRadius: '24px',
+                backgroundColor: COLORS.navy,
+                color: COLORS.cream,
+                border: `2px dashed ${COLORS.coral}`,
+                boxShadow: '0 14px 36px rgba(20, 33, 61, 0.16)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                gap: 2.25,
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <Box
+                aria-hidden="true"
+                sx={{
+                  position: 'absolute',
+                  top: -70,
+                  right: -70,
+                  width: 210,
+                  height: 210,
+                  borderRadius: '50%',
+                  background:
+                    'radial-gradient(circle, rgba(255, 107, 91, 0.22) 0%, transparent 70%)',
+                  pointerEvents: 'none',
+                }}
+              />
+
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <Box
+                  sx={{
+                    width: 9,
+                    height: 9,
+                    borderRadius: '50%',
+                    backgroundColor: COLORS.coral,
+                    animation: `${coralPulse} 2s infinite`,
+                  }}
+                />
+                <Chip
+                  label="IN DEVELOPMENT · 08"
+                  size="small"
+                  sx={{
+                    height: 24,
+                    fontFamily: '"JetBrains Mono", monospace',
+                    fontWeight: 700,
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.08em',
+                    backgroundColor: 'rgba(255, 107, 91, 0.18)',
+                    color: COLORS.coral,
+                    border: '1px solid rgba(255, 107, 91, 0.45)',
+                    borderRadius: '6px',
+                  }}
+                />
+              </Stack>
+
+              <Box
+                sx={{
+                  width: 72,
+                  height: 72,
+                  borderRadius: '20px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  backgroundColor: COLORS.coral,
+                  color: COLORS.navy,
+                  boxShadow: '0 12px 28px rgba(255, 107, 91, 0.35)',
+                }}
+              >
+                <RocketLaunchRoundedIcon sx={{ fontSize: 36 }} />
+              </Box>
+
+              <Box sx={{ maxWidth: 380 }}>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: { xs: '1.5rem', sm: '1.8rem' },
+                    color: COLORS.cream,
+                    mb: 1,
+                  }}
+                >
+                  Next Project Is Upcoming
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontSize: '0.95rem',
+                    lineHeight: 1.7,
+                    color: COLORS.creamMuted,
+                  }}
+                >
+                  New full-stack web apps, AI tools, and creative builds are currently in progress. Stay tuned for the next launch!
+                </Typography>
+              </Box>
+
+              <Button
+                variant="outlined"
+                endIcon={<ArrowForwardRoundedIcon />}
+                onClick={() => scrollToSection('contact')}
+                sx={{
+                  mt: 0.5,
+                  color: COLORS.cream,
+                  borderColor: COLORS.coral,
+                  borderWidth: 1.5,
+                  fontWeight: 700,
+                  '&:hover': {
+                    borderWidth: 1.5,
+                    borderColor: COLORS.coral,
+                    backgroundColor: COLORS.coral,
+                    color: COLORS.navy,
+                    transform: 'translateY(-2px)',
+                  },
+                }}
+              >
+                Have an Idea? Let&apos;s Build
+              </Button>
+            </Paper>
+          </Grid>
         </Grid>
       </Container>
 
