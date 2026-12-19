@@ -137,8 +137,40 @@ function ProjectCard({ project, index, onOpenLightbox }) {
               height: '100%',
               objectFit: 'contain',
               display: 'block',
+              ...(project.blurImages && {
+                filter: 'blur(6px)',
+                transform: 'scale(1.04)',
+              }),
             }}
           />
+
+          {project.blurImages && (
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'grid',
+                placeItems: 'center',
+                backgroundColor: 'rgba(13, 23, 43, 0.28)',
+                pointerEvents: 'none',
+              }}
+            >
+              <Chip
+                label="WORK IN PROGRESS"
+                size="small"
+                sx={{
+                  fontFamily: '"JetBrains Mono", monospace',
+                  fontWeight: 800,
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.12em',
+                  backgroundColor: 'rgba(20, 33, 61, 0.9)',
+                  color: COLORS.coral,
+                  border: `1.5px solid ${COLORS.coral}`,
+                  borderRadius: '8px',
+                }}
+              />
+            </Box>
+          )}
 
           {/* Prev / Next Overlay Arrows */}
           <IconButton
@@ -269,6 +301,10 @@ function ProjectCard({ project, index, onOpenLightbox }) {
                       height: '100%',
                       objectFit: 'cover',
                       display: 'block',
+                      ...(project.blurImages && {
+                        filter: 'blur(3.5px)',
+                        transform: 'scale(1.06)',
+                      }),
                     }}
                   />
                 </Box>
@@ -327,6 +363,44 @@ function ProjectCard({ project, index, onOpenLightbox }) {
           >
             {project.description}
           </Typography>
+
+          {project.statusNote && (
+            <Box
+              sx={{
+                mb: 1.75,
+                px: 1.5,
+                py: 1,
+                borderRadius: '10px',
+                backgroundColor: 'rgba(255, 107, 91, 0.12)',
+                border: '1px solid rgba(255, 107, 91, 0.35)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 8,
+                  height: 8,
+                  flexShrink: 0,
+                  borderRadius: '50%',
+                  backgroundColor: COLORS.coral,
+                  animation: `${coralPulse} 2s infinite`,
+                }}
+              />
+              <Typography
+                variant="caption"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: '0.78rem',
+                  color: COLORS.navy,
+                  lineHeight: 1.45,
+                }}
+              >
+                {project.statusNote}
+              </Typography>
+            </Box>
+          )}
 
           {/* Team Contributions (when present) */}
           {project.teamContributions && (
@@ -944,6 +1018,9 @@ export default function ProjectsSection() {
                   maxHeight: '72vh',
                   objectFit: 'contain',
                   display: 'block',
+                  ...(lightbox.project.blurImages && {
+                    filter: 'blur(7px)',
+                  }),
                 }}
               />
 

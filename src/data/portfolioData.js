@@ -361,11 +361,14 @@ export const PROJECT_ITEMS = [
   {
     id: 'doctor-syndrome-game',
     title: 'Doctor Syndrome',
-    subtitle: 'Game Project',
-    category: 'GAME DEVELOPMENT',
+    subtitle: 'Game Project · Currently In Progress',
+    category: 'GAME DEVELOPMENT · WIP',
     projectType: 'Team-Based Horror Survival Game',
+    blurImages: true,
+    statusNote:
+      'Development is currently in progress. Game assets and scenes are kept under preview blur until release.',
     description:
-      'Doctor Syndrome is a horror survival game where four patients must work together to escape a terrifying creature created inside a hospital. Developed collaboratively using Unreal Engine, C++, C#, C, and Blender.',
+      'Doctor Syndrome is a horror survival game where four patients must work together to escape a terrifying creature created inside a hospital. Developed collaboratively using Unreal Engine, C++, C#, C, and Blender. The project is currently in active development.',
     teamContributions: [
       {
         member: 'Praveen C',
