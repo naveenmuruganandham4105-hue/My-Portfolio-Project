@@ -247,22 +247,6 @@ export default function SkillsSection() {
                         {group.title}
                       </Typography>
                     </Stack>
-
-                    <Chip
-                      label={group.items.length}
-                      size="small"
-                      sx={{
-                        height: 24,
-                        minWidth: 28,
-                        fontFamily: '"JetBrains Mono", monospace',
-                        fontWeight: 800,
-                        fontSize: '0.72rem',
-                        backgroundColor: COLORS.coral,
-                        color: COLORS.navy,
-                        borderRadius: '8px',
-                        flexShrink: 0,
-                      }}
-                    />
                   </Box>
 
                   {/* Card Items */}
