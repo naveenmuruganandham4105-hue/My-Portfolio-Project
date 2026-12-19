@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Chip,
+  Collapse,
   Container,
   Dialog,
   DialogContent,
@@ -24,12 +25,14 @@ import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import RocketLaunchRoundedIcon from '@mui/icons-material/RocketLaunchRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import { COLORS, coralPulse, fadeSlideUp } from '../theme/theme';
 import { PROJECT_ITEMS } from '../data/portfolioData';
 import { scrollToSection } from '../utils/scroll';
 
 function ProjectCard({ project, index, onOpenLightbox }) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const totalImages = project.images.length;
   const currentImage = project.images[activeImageIdx];
 
@@ -47,7 +50,6 @@ function ProjectCard({ project, index, onOpenLightbox }) {
     <Paper
       elevation={0}
       sx={{
-        height: '100%',
         borderRadius: '24px',
         overflow: 'hidden',
         backgroundColor: '#FFFFFF',
@@ -352,221 +354,282 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             {project.subtitle}
           </Typography>
 
-          <Typography
-            variant="body2"
-            sx={{
-              fontSize: '0.93rem',
-              lineHeight: 1.72,
-              color: 'rgba(20, 33, 61, 0.82)',
-              mb: 2,
-            }}
-          >
-            {project.description}
-          </Typography>
-
-          {project.statusNote && (
-            <Box
-              sx={{
-                mb: 1.75,
-                px: 1.5,
-                py: 1,
-                borderRadius: '10px',
-                backgroundColor: 'rgba(255, 107, 91, 0.12)',
-                border: '1px solid rgba(255, 107, 91, 0.35)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 1,
-              }}
+          <Box sx={{ position: 'relative', mb: 0.75 }}>
+            <Collapse
+              in={expanded}
+              collapsedSize={72}
+              timeout={400}
+              easing="cubic-bezier(0.22, 1, 0.36, 1)"
             >
-              <Box
-                sx={{
-                  width: 8,
-                  height: 8,
-                  flexShrink: 0,
-                  borderRadius: '50%',
-                  backgroundColor: COLORS.coral,
-                  animation: `${coralPulse} 2s infinite`,
-                }}
-              />
               <Typography
-                variant="caption"
+                variant="body2"
                 sx={{
-                  fontWeight: 700,
-                  fontSize: '0.78rem',
-                  color: COLORS.navy,
-                  lineHeight: 1.45,
+                  fontSize: '0.93rem',
+                  lineHeight: 1.72,
+                  color: 'rgba(20, 33, 61, 0.82)',
+                  mb:
+                    project.statusNote ||
+                    project.teamContributions ||
+                    project.designSystem ||
+                    project.features
+                      ? 2
+                      : 0.5,
                 }}
               >
-                {project.statusNote}
+                {project.description}
               </Typography>
-            </Box>
-          )}
 
-          {/* Team Contributions (when present) */}
-          {project.teamContributions && (
-            <Box
-              sx={{
-                mb: 2,
-                p: 1.75,
-                borderRadius: '14px',
-                backgroundColor: COLORS.cream,
-                borderLeft: `3.5px solid ${COLORS.coral}`,
-              }}
-            >
-              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
-                <GroupsRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
-                <Typography
-                  variant="caption"
+              {project.statusNote && (
+                <Box
                   sx={{
-                    fontFamily: '"JetBrains Mono", monospace',
-                    fontWeight: 800,
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.08em',
-                    color: COLORS.navy,
-                    textTransform: 'uppercase',
+                    mb: 1.75,
+                    px: 1.5,
+                    py: 1,
+                    borderRadius: '10px',
+                    backgroundColor: 'rgba(255, 107, 91, 0.12)',
+                    border: '1px solid rgba(255, 107, 91, 0.35)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
                   }}
                 >
-                  Team Contributions
-                </Typography>
-              </Stack>
-              <Stack spacing={0.75}>
-                {project.teamContributions.map((item) => (
+                  <Box
+                    sx={{
+                      width: 8,
+                      height: 8,
+                      flexShrink: 0,
+                      borderRadius: '50%',
+                      backgroundColor: COLORS.coral,
+                      animation: `${coralPulse} 2s infinite`,
+                    }}
+                  />
                   <Typography
-                    key={item.member}
                     variant="caption"
                     sx={{
-                      display: 'block',
-                      fontSize: '0.82rem',
-                      lineHeight: 1.5,
-                      color: 'rgba(20, 33, 61, 0.84)',
+                      fontWeight: 700,
+                      fontSize: '0.78rem',
+                      color: COLORS.navy,
+                      lineHeight: 1.45,
                     }}
                   >
-                    <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
-                      {item.member}:
-                    </Box>{' '}
-                    {item.role}
+                    {project.statusNote}
                   </Typography>
-                ))}
-              </Stack>
-            </Box>
-          )}
+                </Box>
+              )}
 
-          {/* Design System & Visual Identity (when present) */}
-          {project.designSystem && (
-            <Box
-              sx={{
-                mb: 2,
-                p: 1.75,
-                borderRadius: '14px',
-                backgroundColor: COLORS.cream,
-                borderLeft: `3.5px solid ${COLORS.coral}`,
-              }}
-            >
-              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
-                <PaletteRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
-                <Typography
-                  variant="caption"
+              {/* Team Contributions (when present) */}
+              {project.teamContributions && (
+                <Box
                   sx={{
-                    fontFamily: '"JetBrains Mono", monospace',
-                    fontWeight: 800,
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.08em',
-                    color: COLORS.navy,
-                    textTransform: 'uppercase',
+                    mb: 1.5,
+                    p: 1.75,
+                    borderRadius: '14px',
+                    backgroundColor: COLORS.cream,
+                    borderLeft: `3.5px solid ${COLORS.coral}`,
                   }}
                 >
-                  Design System & Visual Identity
-                </Typography>
-              </Stack>
-              <Stack spacing={0.8}>
-                {project.designSystem.map((item) => (
-                  <Stack
-                    key={item.label}
-                    direction="row"
-                    spacing={1}
-                    sx={{ alignItems: 'flex-start' }}
-                  >
-                    {item.swatch && (
-                      <Box
-                        sx={{
-                          width: 12,
-                          height: 12,
-                          mt: 0.45,
-                          flexShrink: 0,
-                          borderRadius: '3px',
-                          backgroundColor: item.swatch,
-                          border: '1px solid rgba(20, 33, 61, 0.3)',
-                        }}
-                      />
-                    )}
+                  <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                    <GroupsRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
                     <Typography
                       variant="caption"
                       sx={{
-                        display: 'block',
-                        fontSize: '0.82rem',
-                        lineHeight: 1.5,
-                        color: 'rgba(20, 33, 61, 0.84)',
+                        fontFamily: '"JetBrains Mono", monospace',
+                        fontWeight: 800,
+                        fontSize: '0.7rem',
+                        letterSpacing: '0.08em',
+                        color: COLORS.navy,
+                        textTransform: 'uppercase',
                       }}
                     >
-                      <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
-                        {item.label}:
-                      </Box>{' '}
-                      {item.detail}
+                      Team Contributions
                     </Typography>
                   </Stack>
-                ))}
-              </Stack>
-            </Box>
-          )}
+                  <Stack spacing={0.75}>
+                    {project.teamContributions.map((item) => (
+                      <Typography
+                        key={item.member}
+                        variant="caption"
+                        sx={{
+                          display: 'block',
+                          fontSize: '0.82rem',
+                          lineHeight: 1.5,
+                          color: 'rgba(20, 33, 61, 0.84)',
+                        }}
+                      >
+                        <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                          {item.member}:
+                        </Box>{' '}
+                        {item.role}
+                      </Typography>
+                    ))}
+                  </Stack>
+                </Box>
+              )}
 
-          {/* Key Features (when present) */}
-          {project.features && (
-            <Box
-              sx={{
-                mb: 2,
-                p: 1.75,
-                borderRadius: '14px',
-                backgroundColor: COLORS.cream,
-                borderLeft: `3.5px solid ${COLORS.coral}`,
-              }}
-            >
-              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
-                <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
-                <Typography
-                  variant="caption"
+              {/* Design System & Visual Identity (when present) */}
+              {project.designSystem && (
+                <Box
                   sx={{
-                    fontFamily: '"JetBrains Mono", monospace',
-                    fontWeight: 800,
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.08em',
-                    color: COLORS.navy,
-                    textTransform: 'uppercase',
+                    mb: 1.5,
+                    p: 1.75,
+                    borderRadius: '14px',
+                    backgroundColor: COLORS.cream,
+                    borderLeft: `3.5px solid ${COLORS.coral}`,
                   }}
                 >
-                  Key Features
-                </Typography>
-              </Stack>
-              <Stack spacing={0.75}>
-                {project.features.map((item) => (
-                  <Typography
-                    key={item.label}
-                    variant="caption"
-                    sx={{
-                      display: 'block',
-                      fontSize: '0.82rem',
-                      lineHeight: 1.5,
-                      color: 'rgba(20, 33, 61, 0.84)',
-                    }}
-                  >
-                    <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
-                      {item.label}:
-                    </Box>{' '}
-                    {item.detail}
-                  </Typography>
-                ))}
-              </Stack>
-            </Box>
-          )}
+                  <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                    <PaletteRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontFamily: '"JetBrains Mono", monospace',
+                        fontWeight: 800,
+                        fontSize: '0.7rem',
+                        letterSpacing: '0.08em',
+                        color: COLORS.navy,
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      Design System & Visual Identity
+                    </Typography>
+                  </Stack>
+                  <Stack spacing={0.8}>
+                    {project.designSystem.map((item) => (
+                      <Stack
+                        key={item.label}
+                        direction="row"
+                        spacing={1}
+                        sx={{ alignItems: 'flex-start' }}
+                      >
+                        {item.swatch && (
+                          <Box
+                            sx={{
+                              width: 12,
+                              height: 12,
+                              mt: 0.45,
+                              flexShrink: 0,
+                              borderRadius: '3px',
+                              backgroundColor: item.swatch,
+                              border: '1px solid rgba(20, 33, 61, 0.3)',
+                            }}
+                          />
+                        )}
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            display: 'block',
+                            fontSize: '0.82rem',
+                            lineHeight: 1.5,
+                            color: 'rgba(20, 33, 61, 0.84)',
+                          }}
+                        >
+                          <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                            {item.label}:
+                          </Box>{' '}
+                          {item.detail}
+                        </Typography>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Box>
+              )}
+
+              {/* Key Features (when present) */}
+              {project.features && (
+                <Box
+                  sx={{
+                    mb: 1,
+                    p: 1.75,
+                    borderRadius: '14px',
+                    backgroundColor: COLORS.cream,
+                    borderLeft: `3.5px solid ${COLORS.coral}`,
+                  }}
+                >
+                  <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                    <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontFamily: '"JetBrains Mono", monospace',
+                        fontWeight: 800,
+                        fontSize: '0.7rem',
+                        letterSpacing: '0.08em',
+                        color: COLORS.navy,
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      Key Features
+                    </Typography>
+                  </Stack>
+                  <Stack spacing={0.75}>
+                    {project.features.map((item) => (
+                      <Typography
+                        key={item.label}
+                        variant="caption"
+                        sx={{
+                          display: 'block',
+                          fontSize: '0.82rem',
+                          lineHeight: 1.5,
+                          color: 'rgba(20, 33, 61, 0.84)',
+                        }}
+                      >
+                        <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                          {item.label}:
+                        </Box>{' '}
+                        {item.detail}
+                      </Typography>
+                    ))}
+                  </Stack>
+                </Box>
+              )}
+            </Collapse>
+
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 26,
+                background:
+                  'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 95%)',
+                opacity: expanded ? 0 : 1,
+                transition: 'opacity 0.25s ease',
+                pointerEvents: 'none',
+              }}
+            />
+          </Box>
+
+          <Button
+            size="small"
+            onClick={() => setExpanded((prev) => !prev)}
+            endIcon={
+              <ExpandMoreRoundedIcon
+                fontSize="small"
+                sx={{
+                  transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+            }
+            sx={{
+              mb: 1.75,
+              px: 0,
+              py: 0.25,
+              minWidth: 'auto',
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              color: COLORS.coral,
+              backgroundColor: 'transparent',
+              '&:hover': {
+                backgroundColor: 'transparent',
+                color: COLORS.navy,
+              },
+            }}
+          >
+            {expanded ? 'Read Less' : 'Read More'}
+          </Button>
 
           {/* Tech Stack Chips */}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.85 }}>
@@ -779,19 +842,39 @@ export default function ProjectsSection() {
             </Typography>
           </Box>
 
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'rgba(20, 33, 61, 0.72)',
-              fontWeight: 500,
-            }}
+          <Stack
+            spacing={0.85}
+            sx={{ alignItems: { xs: 'flex-start', sm: 'flex-end' } }}
           >
-            Click any thumbnail or screenshot to inspect full-size
-          </Typography>
+            <Chip
+              label={`Total Projects: ${PROJECT_ITEMS.length}`}
+              size="small"
+              sx={{
+                height: 28,
+                px: 0.75,
+                fontFamily: '"JetBrains Mono", monospace',
+                fontWeight: 800,
+                fontSize: '0.76rem',
+                backgroundColor: COLORS.navy,
+                color: COLORS.cream,
+                border: `1.5px solid ${COLORS.coral}`,
+                borderRadius: '8px',
+              }}
+            />
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'rgba(20, 33, 61, 0.72)',
+                fontWeight: 500,
+              }}
+            >
+              Click any thumbnail or screenshot to inspect full-size
+            </Typography>
+          </Stack>
         </Box>
 
         {/* Project Cards Grid */}
-        <Grid container spacing={3.25} sx={{ justifyContent: 'center' }}>
+        <Grid container spacing={3.25} sx={{ justifyContent: 'center', alignItems: 'flex-start' }}>
           {PROJECT_ITEMS.map((project, idx) => (
             <Grid key={project.id} size={{ xs: 12, md: 6 }}>
               <ProjectCard
