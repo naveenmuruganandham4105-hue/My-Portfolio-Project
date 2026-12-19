@@ -56,11 +56,12 @@ The interface follows a **60–30–10 architectural color hierarchy** across al
   - **Soft Skills & Languages:** Problem Solving, Good Communication, Teamwork & Collaboration, Time Management, Quick Learner; தமிழ் (Tamil - Native), English (Fluent), Deutsch (German - A2 Level)
 
 ### 5. Projects (`#projects` — `ProjectsSection.jsx`)
-- 2×2 responsive project grid, each featuring an interactive **3-image switcher**, clickable thumbnails, **fullscreen lightbox dialog**, tech stack chips, and GitHub / Live Demo links:
+- Responsive project grid, each featuring an interactive **3-image switcher**, clickable thumbnails, **fullscreen lightbox dialog**, tech stack chips, and GitHub / Live Demo links:
   1. **Nemotron 3 Super – AI Chatbot Assistant** (React, Node.js, Express, MySQL, OpenRouter API)
   2. **VISORA – Face Recognition System** (Python, OpenCV, React, Haar Cascade, LBPH)
-  3. **Password Strength Checker – Web App** (Python, Flask, HTML, CSS — includes Live Demo on Render)
-  4. **Web App User Behavior – Data Analysis** (Excel, MySQL, Power BI)
+  3. **Doctor Syndrome – Team-Based Horror Survival Game** (Unreal Engine, Blender, C++, C#, C)
+  4. **Password Strength Checker – Web App** (Python, Flask, HTML, CSS — includes Live Demo on Render)
+  5. **Web App User Behavior – Data Analysis** (Excel, MySQL, Power BI)
 
 ### 6. Certificates (`#certificates` — `CertificatesSection.jsx`)
 - Balanced 2 + 3 Bento grid showcasing 5 verified certificates with smooth **Read More / Show Less** `Collapse` transitions and a fullscreen lightbox viewer:

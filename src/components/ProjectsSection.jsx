@@ -18,6 +18,8 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
+import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import SportsEsportsRoundedIcon from '@mui/icons-material/SportsEsportsRounded';
 import { COLORS, fadeSlideUp } from '../theme/theme';
 import { PROJECT_ITEMS } from '../data/portfolioData';
 
@@ -321,6 +323,55 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             {project.description}
           </Typography>
 
+          {/* Team Contributions (when present) */}
+          {project.teamContributions && (
+            <Box
+              sx={{
+                mb: 2,
+                p: 1.75,
+                borderRadius: '14px',
+                backgroundColor: COLORS.cream,
+                borderLeft: `3.5px solid ${COLORS.coral}`,
+              }}
+            >
+              <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center', mb: 1 }}>
+                <GroupsRoundedIcon sx={{ fontSize: 18, color: COLORS.coral }} />
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontFamily: '"JetBrains Mono", monospace',
+                    fontWeight: 800,
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.08em',
+                    color: COLORS.navy,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Team Contributions
+                </Typography>
+              </Stack>
+              <Stack spacing={0.75}>
+                {project.teamContributions.map((item) => (
+                  <Typography
+                    key={item.member}
+                    variant="caption"
+                    sx={{
+                      display: 'block',
+                      fontSize: '0.82rem',
+                      lineHeight: 1.5,
+                      color: 'rgba(20, 33, 61, 0.84)',
+                    }}
+                  >
+                    <Box component="span" sx={{ fontWeight: 800, color: COLORS.navy }}>
+                      {item.member}:
+                    </Box>{' '}
+                    {item.role}
+                  </Typography>
+                ))}
+              </Stack>
+            </Box>
+          )}
+
           {/* Tech Stack Chips */}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.85 }}>
             {project.tech.map((item) => (
@@ -342,13 +393,14 @@ function ProjectCard({ project, index, onOpenLightbox }) {
           </Box>
         </Box>
 
-        {/* Action Links */}
+        {/* Action Links or Project Type Footer */}
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={1.25}
           sx={{
             pt: 2,
             borderTop: '1px solid rgba(20, 33, 61, 0.1)',
+            alignItems: { xs: 'stretch', sm: 'center' },
           }}
         >
           {project.liveUrl && (
@@ -373,43 +425,60 @@ function ProjectCard({ project, index, onOpenLightbox }) {
               Live Demo
             </Button>
           )}
-          <Button
-            component="a"
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant={project.liveUrl ? 'outlined' : 'contained'}
-            startIcon={<GitHubIcon fontSize="small" />}
-            sx={
-              project.liveUrl
-                ? {
-                    color: COLORS.navy,
-                    borderColor: COLORS.navy,
-                    borderWidth: 1.5,
-                    fontWeight: 700,
-                    fontSize: '0.84rem',
-                    '&:hover': {
-                      borderWidth: 1.5,
-                      borderColor: COLORS.coral,
-                      backgroundColor: COLORS.coralSoft,
-                      transform: 'translateY(-2px)',
-                    },
-                  }
-                : {
-                    backgroundColor: COLORS.navy,
-                    color: COLORS.cream,
-                    fontWeight: 700,
-                    fontSize: '0.84rem',
-                    '&:hover': {
-                      backgroundColor: COLORS.coral,
+          {project.githubUrl && (
+            <Button
+              component="a"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant={project.liveUrl ? 'outlined' : 'contained'}
+              startIcon={<GitHubIcon fontSize="small" />}
+              sx={
+                project.liveUrl
+                  ? {
                       color: COLORS.navy,
-                      transform: 'translateY(-2px)',
-                    },
-                  }
-            }
-          >
-            GitHub Source
-          </Button>
+                      borderColor: COLORS.navy,
+                      borderWidth: 1.5,
+                      fontWeight: 700,
+                      fontSize: '0.84rem',
+                      '&:hover': {
+                        borderWidth: 1.5,
+                        borderColor: COLORS.coral,
+                        backgroundColor: COLORS.coralSoft,
+                        transform: 'translateY(-2px)',
+                      },
+                    }
+                  : {
+                      backgroundColor: COLORS.navy,
+                      color: COLORS.cream,
+                      fontWeight: 700,
+                      fontSize: '0.84rem',
+                      '&:hover': {
+                        backgroundColor: COLORS.coral,
+                        color: COLORS.navy,
+                        transform: 'translateY(-2px)',
+                      },
+                    }
+              }
+            >
+              GitHub Source
+            </Button>
+          )}
+          {project.projectType && !project.githubUrl && !project.liveUrl && (
+            <Chip
+              icon={<SportsEsportsRoundedIcon sx={{ fontSize: 18, color: `${COLORS.coral} !important` }} />}
+              label={`Project Type: ${project.projectType}`}
+              sx={{
+                height: 36,
+                px: 0.75,
+                fontWeight: 700,
+                fontSize: '0.82rem',
+                backgroundColor: COLORS.navy,
+                color: COLORS.cream,
+                borderRadius: '10px',
+              }}
+            />
+          )}
         </Stack>
       </Box>
     </Paper>
@@ -525,8 +594,8 @@ export default function ProjectsSection() {
           </Typography>
         </Box>
 
-        {/* 2x2 Project Cards Grid */}
-        <Grid container spacing={3.25}>
+        {/* Project Cards Grid */}
+        <Grid container spacing={3.25} sx={{ justifyContent: 'center' }}>
           {PROJECT_ITEMS.map((project, idx) => (
             <Grid key={project.id} size={{ xs: 12, md: 6 }}>
               <ProjectCard

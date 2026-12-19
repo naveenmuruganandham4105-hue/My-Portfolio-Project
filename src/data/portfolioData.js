@@ -33,6 +33,10 @@ import dataDashboardImg from '../images/dataanalysisdashboardimage.png';
 import dataSqlImg from '../images/dataanalysissqlqueryscreenshot.png';
 import dataRawImg from '../images/dataanalysisprojectimagerawfile.png';
 
+import doctorCoverImg from '../images/DoctorSyndrom-gaming-project-images1.jpg';
+import doctorLayoutImg from '../images/DoctorSyndrom-gaming-project-images2.jpg';
+import doctorBlenderImg from '../images/DoctorSyndrom-gaming-project-images3.jpg';
+
 import nsicWebCertImg from '../images/web development course completion certificate.jpg';
 import dataScienceCertImg from '../images/DataScience course completion certificate.jpg';
 import pythonNmCertImg from '../images/Fundation Of Coding With Python NM Certificate.png';
@@ -344,6 +348,35 @@ export const PROJECT_ITEMS = [
       { label: 'Live Recognition UI', src: visoraWebImg },
       { label: 'Visora Brand Logo', src: visoraLogoImg },
       { label: 'Implementation Code', src: visoraCodeImg },
+    ],
+  },
+  {
+    id: 'doctor-syndrome-game',
+    title: 'Doctor Syndrome',
+    subtitle: 'Game Project',
+    category: 'GAME DEVELOPMENT',
+    projectType: 'Team-Based Horror Survival Game',
+    description:
+      'Doctor Syndrome is a horror survival game where four patients must work together to escape a terrifying creature created inside a hospital. Developed collaboratively using Unreal Engine, C++, C#, C, and Blender.',
+    teamContributions: [
+      {
+        member: 'Praveen C',
+        role: 'Programming using C++, C#, and C; Unreal Engine setup and animations.',
+      },
+      {
+        member: 'Naveen M',
+        role: 'Hospital interior and exterior, 3D models and assets using Blender, and story creation.',
+      },
+      {
+        member: 'Hema Prakash D',
+        role: 'Character and creature design, hospital planning and layout, and database management.',
+      },
+    ],
+    tech: ['Unreal Engine', 'Blender', 'C++', 'C#', 'C'],
+    images: [
+      { label: 'Game Cover Art', src: doctorCoverImg },
+      { label: 'Hospital Layout Plan', src: doctorLayoutImg },
+      { label: 'Blender 3D Model', src: doctorBlenderImg },
     ],
   },
   {
