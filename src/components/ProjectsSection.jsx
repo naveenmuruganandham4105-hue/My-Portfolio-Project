@@ -1,0 +1,667 @@
+import React, { useState } from 'react';
+import {
+  Box,
+  Button,
+  Chip,
+  Container,
+  Dialog,
+  DialogContent,
+  Grid,
+  IconButton,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material';
+import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
+import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
+import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
+import { COLORS, fadeSlideUp } from '../theme/theme';
+import { PROJECT_ITEMS } from '../data/portfolioData';
+
+function ProjectCard({ project, index, onOpenLightbox }) {
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const totalImages = project.images.length;
+  const currentImage = project.images[activeImageIdx];
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    setActiveImageIdx((prev) => (prev - 1 + totalImages) % totalImages);
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    setActiveImageIdx((prev) => (prev + 1) % totalImages);
+  };
+
+  return (
+    <Paper
+      elevation={0}
+      sx={{
+        height: '100%',
+        borderRadius: '24px',
+        overflow: 'hidden',
+        backgroundColor: '#FFFFFF',
+        border: '2px solid rgba(20, 33, 61, 0.14)',
+        boxShadow: '0 12px 32px rgba(20, 33, 61, 0.06)',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+        '&:hover': {
+          transform: 'translateY(-6px)',
+          borderColor: COLORS.coral,
+          boxShadow: '0 20px 42px rgba(20, 33, 61, 0.13)',
+        },
+      }}
+    >
+      {/* Interactive 3-Image Stage */}
+      <Box
+        sx={{
+          position: 'relative',
+          backgroundColor: COLORS.navyDeep,
+          p: { xs: 1.5, sm: 2 },
+          pb: 1.5,
+        }}
+      >
+        {/* Top Meta Bar */}
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            mb: 1.25,
+          }}
+        >
+          <Chip
+            label={project.category}
+            size="small"
+            sx={{
+              height: 24,
+              fontFamily: '"JetBrains Mono", monospace',
+              fontWeight: 700,
+              fontSize: '0.68rem',
+              letterSpacing: '0.08em',
+              backgroundColor: 'rgba(255, 107, 91, 0.18)',
+              color: COLORS.coral,
+              border: '1px solid rgba(255, 107, 91, 0.45)',
+              borderRadius: '6px',
+            }}
+          />
+          <Typography
+            variant="caption"
+            sx={{
+              fontFamily: '"JetBrains Mono", monospace',
+              fontWeight: 700,
+              fontSize: '0.75rem',
+              color: 'rgba(244, 237, 237, 0.72)',
+            }}
+          >
+            0{index + 1} · {activeImageIdx + 1}/{totalImages}
+          </Typography>
+        </Box>
+
+        {/* Main 16:9 Image Viewport */}
+        <Box
+          onClick={() => onOpenLightbox(project, activeImageIdx)}
+          sx={{
+            position: 'relative',
+            width: '100%',
+            aspectRatio: '16 / 9',
+            borderRadius: '14px',
+            overflow: 'hidden',
+            backgroundColor: '#0A1222',
+            border: '1px solid rgba(244, 237, 237, 0.14)',
+            cursor: 'zoom-in',
+            '&:hover .zoom-chip': {
+              opacity: 1,
+            },
+          }}
+        >
+          <Box
+            component="img"
+            src={currentImage.src}
+            alt={`${project.title} - ${currentImage.label}`}
+            loading="lazy"
+            decoding="async"
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+            }}
+          />
+
+          {/* Prev / Next Overlay Arrows */}
+          <IconButton
+            aria-label={`Previous screenshot for ${project.title}`}
+            onClick={handlePrev}
+            size="small"
+            sx={{
+              position: 'absolute',
+              left: 8,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              backgroundColor: 'rgba(20, 33, 61, 0.84)',
+              color: COLORS.cream,
+              border: '1px solid rgba(244, 237, 237, 0.25)',
+              '&:hover': {
+                backgroundColor: COLORS.coral,
+                color: COLORS.navy,
+              },
+            }}
+          >
+            <ChevronLeftRoundedIcon fontSize="small" />
+          </IconButton>
+
+          <IconButton
+            aria-label={`Next screenshot for ${project.title}`}
+            onClick={handleNext}
+            size="small"
+            sx={{
+              position: 'absolute',
+              right: 8,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              backgroundColor: 'rgba(20, 33, 61, 0.84)',
+              color: COLORS.cream,
+              border: '1px solid rgba(244, 237, 237, 0.25)',
+              '&:hover': {
+                backgroundColor: COLORS.coral,
+                color: COLORS.navy,
+              },
+            }}
+          >
+            <ChevronRightRoundedIcon fontSize="small" />
+          </IconButton>
+
+          {/* Current Slide Label & Zoom Hint */}
+          <Box
+            sx={{
+              position: 'absolute',
+              left: 10,
+              right: 10,
+              bottom: 10,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <Chip
+              label={currentImage.label}
+              size="small"
+              sx={{
+                height: 22,
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                backgroundColor: 'rgba(13, 23, 43, 0.88)',
+                color: COLORS.cream,
+                border: '1px solid rgba(244, 237, 237, 0.2)',
+                borderRadius: '6px',
+              }}
+            />
+            <Box
+              className="zoom-chip"
+              sx={{
+                width: 28,
+                height: 28,
+                borderRadius: '8px',
+                display: 'grid',
+                placeItems: 'center',
+                backgroundColor: 'rgba(255, 107, 91, 0.92)',
+                color: COLORS.navy,
+                opacity: 0.88,
+                transition: 'opacity 0.2s ease',
+              }}
+            >
+              <ZoomInRoundedIcon sx={{ fontSize: 17 }} />
+            </Box>
+          </Box>
+        </Box>
+
+        {/* 3 Clickable Thumbnail Previews */}
+        <Grid container spacing={1} sx={{ mt: 1 }}>
+          {project.images.map((img, idx) => {
+            const isSelected = idx === activeImageIdx;
+            return (
+              <Grid key={img.label} size={{ xs: 4 }}>
+                <Box
+                  component="button"
+                  type="button"
+                  aria-label={`View ${img.label}`}
+                  onClick={() => setActiveImageIdx(idx)}
+                  sx={{
+                    width: '100%',
+                    p: 0,
+                    aspectRatio: '16 / 9',
+                    borderRadius: '9px',
+                    overflow: 'hidden',
+                    backgroundColor: '#0A1222',
+                    border: isSelected
+                      ? `2px solid ${COLORS.coral}`
+                      : '1.5px solid rgba(244, 237, 237, 0.16)',
+                    opacity: isSelected ? 1 : 0.65,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      opacity: 1,
+                      borderColor: COLORS.coral,
+                    },
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={img.src}
+                    alt={img.label}
+                    loading="lazy"
+                    decoding="async"
+                    sx={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
+                  />
+                </Box>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </Box>
+
+      {/* Project Info Body */}
+      <Box
+        sx={{
+          p: { xs: 2.5, sm: 3 },
+          flexGrow: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          gap: 2,
+        }}
+      >
+        <Box>
+          <Typography
+            variant="h5"
+            sx={{
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: { xs: '1.28rem', sm: '1.42rem' },
+              color: COLORS.navy,
+              lineHeight: 1.2,
+            }}
+          >
+            {project.title}
+          </Typography>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              fontFamily: '"JetBrains Mono", monospace',
+              fontWeight: 700,
+              fontSize: '0.78rem',
+              color: COLORS.coral,
+              mt: 0.35,
+              mb: 1.5,
+            }}
+          >
+            {project.subtitle}
+          </Typography>
+
+          <Typography
+            variant="body2"
+            sx={{
+              fontSize: '0.93rem',
+              lineHeight: 1.72,
+              color: 'rgba(20, 33, 61, 0.82)',
+              mb: 2,
+            }}
+          >
+            {project.description}
+          </Typography>
+
+          {/* Tech Stack Chips */}
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.85 }}>
+            {project.tech.map((item) => (
+              <Chip
+                key={item}
+                label={item}
+                size="small"
+                sx={{
+                  height: 25,
+                  fontWeight: 700,
+                  fontSize: '0.72rem',
+                  backgroundColor: COLORS.cream,
+                  color: COLORS.navy,
+                  border: '1px solid rgba(20, 33, 61, 0.14)',
+                  borderRadius: '7px',
+                }}
+              />
+            ))}
+          </Box>
+        </Box>
+
+        {/* Action Links */}
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={1.25}
+          sx={{
+            pt: 2,
+            borderTop: '1px solid rgba(20, 33, 61, 0.1)',
+          }}
+        >
+          {project.liveUrl && (
+            <Button
+              component="a"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="contained"
+              endIcon={<LaunchRoundedIcon fontSize="small" />}
+              sx={{
+                backgroundColor: COLORS.coral,
+                color: COLORS.navy,
+                fontWeight: 800,
+                fontSize: '0.84rem',
+                '&:hover': {
+                  backgroundColor: COLORS.coralHover,
+                  transform: 'translateY(-2px)',
+                },
+              }}
+            >
+              Live Demo
+            </Button>
+          )}
+          <Button
+            component="a"
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant={project.liveUrl ? 'outlined' : 'contained'}
+            startIcon={<GitHubIcon fontSize="small" />}
+            sx={
+              project.liveUrl
+                ? {
+                    color: COLORS.navy,
+                    borderColor: COLORS.navy,
+                    borderWidth: 1.5,
+                    fontWeight: 700,
+                    fontSize: '0.84rem',
+                    '&:hover': {
+                      borderWidth: 1.5,
+                      borderColor: COLORS.coral,
+                      backgroundColor: COLORS.coralSoft,
+                      transform: 'translateY(-2px)',
+                    },
+                  }
+                : {
+                    backgroundColor: COLORS.navy,
+                    color: COLORS.cream,
+                    fontWeight: 700,
+                    fontSize: '0.84rem',
+                    '&:hover': {
+                      backgroundColor: COLORS.coral,
+                      color: COLORS.navy,
+                      transform: 'translateY(-2px)',
+                    },
+                  }
+            }
+          >
+            GitHub Source
+          </Button>
+        </Stack>
+      </Box>
+    </Paper>
+  );
+}
+
+export default function ProjectsSection() {
+  const [lightbox, setLightbox] = useState({ open: false, project: null, index: 0 });
+
+  const openLightbox = (project, index) => {
+    setLightbox({ open: true, project, index });
+  };
+
+  const closeLightbox = () => {
+    setLightbox((prev) => ({ ...prev, open: false }));
+  };
+
+  const stepLightbox = (delta) => {
+    setLightbox((prev) => {
+      if (!prev.project) return prev;
+      const total = prev.project.images.length;
+      return {
+        ...prev,
+        index: (prev.index + delta + total) % total,
+      };
+    });
+  };
+
+  const activeLightboxImg =
+    lightbox.project && lightbox.project.images[lightbox.index];
+
+  return (
+    <Box
+      id="projects"
+      component="section"
+      sx={{
+        position: 'relative',
+        backgroundColor: COLORS.cream,
+        color: COLORS.navy,
+        py: { xs: 8, md: 11 },
+        overflow: 'hidden',
+      }}
+    >
+      {/* Subtle Light Dot Grid */}
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'radial-gradient(rgba(20, 33, 61, 0.08) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          pointerEvents: 'none',
+        }}
+      />
+
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
+        {/* Section Header */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
+            justifyContent: 'space-between',
+            alignItems: { xs: 'flex-start', sm: 'flex-end' },
+            gap: 2,
+            mb: { xs: 4.5, md: 6 },
+            animation: `${fadeSlideUp} 0.7s ease-out both`,
+          }}
+        >
+          <Box>
+            <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 1 }}>
+              <Box
+                sx={{
+                  width: 28,
+                  height: 4,
+                  borderRadius: '99px',
+                  backgroundColor: COLORS.coral,
+                }}
+              />
+              <Typography
+                variant="overline"
+                sx={{
+                  fontFamily: '"JetBrains Mono", monospace',
+                  fontWeight: 800,
+                  fontSize: '0.78rem',
+                  letterSpacing: '0.18em',
+                  color: COLORS.coral,
+                }}
+              >
+                03 · PROJECTS
+              </Typography>
+            </Stack>
+            <Typography
+              variant="h2"
+              sx={{
+                fontSize: { xs: '2rem', sm: '2.55rem', md: '3rem' },
+                color: COLORS.navy,
+                lineHeight: 1.1,
+              }}
+            >
+              Featured Projects & Builds
+            </Typography>
+          </Box>
+
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'rgba(20, 33, 61, 0.72)',
+              fontWeight: 500,
+            }}
+          >
+            Click any thumbnail or screenshot to inspect full-size
+          </Typography>
+        </Box>
+
+        {/* 2x2 Project Cards Grid */}
+        <Grid container spacing={3.25}>
+          {PROJECT_ITEMS.map((project, idx) => (
+            <Grid key={project.id} size={{ xs: 12, md: 6 }}>
+              <ProjectCard
+                project={project}
+                index={idx}
+                onOpenLightbox={openLightbox}
+              />
+            </Grid>
+          ))}
+        </Grid>
+      </Container>
+
+      {/* Lightbox Preview Dialog */}
+      <Dialog
+        open={lightbox.open}
+        onClose={closeLightbox}
+        maxWidth="lg"
+        fullWidth
+        PaperProps={{
+          sx: {
+            backgroundColor: COLORS.navyDeep,
+            color: COLORS.cream,
+            borderRadius: '20px',
+            border: `2px solid ${COLORS.coral}`,
+            overflow: 'hidden',
+          },
+        }}
+      >
+        {lightbox.project && activeLightboxImg && (
+          <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 1.5,
+                mb: 1.5,
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    color: COLORS.cream,
+                  }}
+                >
+                  {lightbox.project.title} — {activeLightboxImg.label}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    fontFamily: '"JetBrains Mono", monospace',
+                    color: COLORS.coral,
+                    fontWeight: 700,
+                  }}
+                >
+                  Image {lightbox.index + 1} of {lightbox.project.images.length}
+                </Typography>
+              </Box>
+              <IconButton
+                aria-label="Close image preview"
+                onClick={closeLightbox}
+                sx={{
+                  color: COLORS.cream,
+                  border: '1px solid rgba(244, 237, 237, 0.25)',
+                  '&:hover': {
+                    backgroundColor: COLORS.coral,
+                    color: COLORS.navy,
+                  },
+                }}
+              >
+                <CloseRoundedIcon />
+              </IconButton>
+            </Box>
+
+            <Box
+              sx={{
+                position: 'relative',
+                backgroundColor: '#070D19',
+                borderRadius: '14px',
+                overflow: 'hidden',
+                maxHeight: '75vh',
+                display: 'grid',
+                placeItems: 'center',
+              }}
+            >
+              <Box
+                component="img"
+                src={activeLightboxImg.src}
+                alt={activeLightboxImg.label}
+                sx={{
+                  maxWidth: '100%',
+                  maxHeight: '72vh',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+
+              <IconButton
+                aria-label="Previous image"
+                onClick={() => stepLightbox(-1)}
+                sx={{
+                  position: 'absolute',
+                  left: 12,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  backgroundColor: 'rgba(20, 33, 61, 0.85)',
+                  color: COLORS.cream,
+                  '&:hover': { backgroundColor: COLORS.coral, color: COLORS.navy },
+                }}
+              >
+                <ChevronLeftRoundedIcon />
+              </IconButton>
+
+              <IconButton
+                aria-label="Next image"
+                onClick={() => stepLightbox(1)}
+                sx={{
+                  position: 'absolute',
+                  right: 12,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  backgroundColor: 'rgba(20, 33, 61, 0.85)',
+                  color: COLORS.cream,
+                  '&:hover': { backgroundColor: COLORS.coral, color: COLORS.navy },
+                }}
+              >
+                <ChevronRightRoundedIcon />
+              </IconButton>
+            </Box>
+          </DialogContent>
+        )}
+      </Dialog>
+    </Box>
+  );
+}
